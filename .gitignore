@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local / generated
+graphify-out/
+instructions.md
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large raw data and model artifacts
+data/raw/
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+
+# Generated documents (keep source .tex and figures)
+docs/*.docx
+docs/*.pdf
+
+# Secrets
+.env
+*.key
+
+# Virtual environments (any name/version)
+.venv*/
+venv*/
+env/
+ENV/
+.conda/
+miniconda*/
+anaconda*/
+site-packages/
+pyvenv.cfg
+
+# Experiment outputs and datasets
+/results/
+/data/
+/docs/*
+!/docs/fig_*.png
+
+# Editor / tooling
+.vscode/
+.idea/
+*.swp
+*.tex
+*.docx

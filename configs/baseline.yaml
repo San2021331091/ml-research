@@ -1,0 +1,16 @@
+data_config: configs/data.yaml
+trials: 2
+inner_folds: 2
+space:
+  RandomForest:
+    n_estimators: [25, 60]
+    max_depth: [2, 8]
+    min_samples_leaf: [1, 5]
+  GradientBoosting:
+    n_estimators: [25, 60]
+    max_depth: [1, 4]
+    learning_rate: [0.01, 0.2]
+  XGBoost:
+    n_estimators: [25, 60]
+    max_depth: [1, 4]
+    learning_rate: [0.01, 0.2]

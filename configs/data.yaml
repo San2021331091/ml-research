@@ -1,0 +1,14 @@
+input: data/raw/measurements.csv
+provenance: docs/data_provenance.csv
+censor_policy: lod_half
+fraction_tolerance: 0.03
+splits: [random, group_device, group_flavour, group_source]
+cv_folds: 3
+physics:
+  # Fit surrogate slopes on measured training inputs if available.
+  temp_intercept_c: null
+  temp_c_per_w: null
+  mass_mg_per_j: null
+  density_mg_ml: null
+  pg_boiling_c: 188
+  vg_boiling_c: 290

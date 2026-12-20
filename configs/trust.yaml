@@ -1,0 +1,28 @@
+data_config: configs/data.yaml
+baseline_config: configs/baseline.yaml
+encoder: mlp
+width: 128
+dropout: 0.15
+epochs: 24
+patience: 5
+learning_rates: [0.001, 0.0003]
+weight_decay: 0.001
+input_noise: 0.0
+task_weighting: false
+features: true
+heteroscedastic: true
+lambda_nonnegative: 0.1
+lambda_monotone: 0.1
+lambda_mass: 0.1
+mass_fraction: 1.0
+monotone_steps: {power_w: 1.0, temp_est_c: 1.0}
+mc_passes: 50
+ensemble_members: 5
+posthoc: false
+# Illustrative display bands only, on the training yield distribution.
+risk_quantiles: [0.33, 0.67]
+confidence_scale_log: 1.0
+large_error_quantile: 0.8
+shap_background: 16
+shap_rows: 24
+shap_samples: 128

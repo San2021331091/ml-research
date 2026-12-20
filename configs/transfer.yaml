@@ -1,0 +1,49 @@
+development: data/processed/transfer.csv
+external: data/processed/external.csv
+seed_count: 5
+inner_folds: 3
+step_w: 1.0
+targets: [formaldehyde, acetaldehyde, acrolein]
+candidates:
+  Ridge:
+    - {alpha: 0.1}
+    - {alpha: 1.0}
+    - {alpha: 10.0}
+    - {alpha: 100.0}
+  GaussianProcess:
+    - {length_scale: 1.0, alpha: 0.05}
+    - {length_scale: 3.0, alpha: 0.1}
+    - {length_scale: 8.0, alpha: 0.25}
+    - {length_scale: 15.0, alpha: 0.5}
+  RandomForest:
+    - {n_estimators: 80, max_depth: 3, min_samples_leaf: 4}
+    - {n_estimators: 80, max_depth: 6, min_samples_leaf: 2}
+    - {n_estimators: 80, max_depth: 10, min_samples_leaf: 1}
+    - {n_estimators: 80, max_depth: 6, min_samples_leaf: 3, max_features: 0.5}
+  GradientBoosting:
+    - {n_estimators: 45, max_depth: 1, learning_rate: 0.05}
+    - {n_estimators: 65, max_depth: 2, learning_rate: 0.08}
+    - {n_estimators: 90, max_depth: 2, learning_rate: 0.03}
+    - {n_estimators: 75, max_depth: 3, learning_rate: 0.08}
+  XGBoost:
+    - {n_estimators: 45, max_depth: 1, learning_rate: 0.05}
+    - {n_estimators: 65, max_depth: 2, learning_rate: 0.08}
+    - {n_estimators: 90, max_depth: 2, learning_rate: 0.03}
+    - {n_estimators: 75, max_depth: 3, learning_rate: 0.08}
+  CatBoost:
+    - {iterations: 45, depth: 2, learning_rate: 0.05}
+    - {iterations: 65, depth: 4, learning_rate: 0.08}
+    - {iterations: 90, depth: 4, learning_rate: 0.03}
+    - {iterations: 75, depth: 6, learning_rate: 0.08}
+  FTTransformer:
+    - {width: 16, lr: 0.003, epochs: 12}
+    - {width: 16, lr: 0.001, epochs: 24}
+    - {width: 24, lr: 0.003, epochs: 18}
+    - {width: 24, lr: 0.001, epochs: 32}
+  Multitask: &mlp
+    - {width: 32, lr: 0.003, epochs: 25, penalty: 0.1}
+    - {width: 32, lr: 0.001, epochs: 50, penalty: 0.1}
+    - {width: 64, lr: 0.003, epochs: 25, penalty: 0.1}
+    - {width: 64, lr: 0.001, epochs: 50, penalty: 0.1}
+  Hierarchical: *mlp
+  HierarchicalPower: *mlp
